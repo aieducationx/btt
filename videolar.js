@@ -38,19 +38,19 @@ window.BTT_VIDEO = {
     "B05": "",                   // 2.2 · Kopernik, Galileo, Newton ve Modern Bilim
 
     // ---- 3 · Sanayi, Enerji, Ulaşım ----
-    "B06": "",                   // 3.1 · Sanayi Devrimi
-    "B07": "",                   // 3.2 · Elektrik, Kentleşme ve Modern Yaşam
-    "B08": "",                   // 3.3 · Ulaşım ve İletişim Devrimleri
+    "B06": "https://youtu.be/mp2Ldh3lSdI",                   // 3.1 · Sanayi Devrimi
+    "B07": "https://youtu.be/ZFEdHJu9nz0",                   // 3.2 · Elektrik, Kentleşme ve Modern Yaşam
+    "B08": "https://youtu.be/LhWVDmtJEKk",                   // 3.3 · Ulaşım ve İletişim Devrimleri
 
     // ---- 4 · Bilim, Savaş ve Sorumluluk ----
-    "B09": "",                   // 4.1 · Darwin, Pasteur, Curie: Bilim ve Modern Toplum
-    "B10": "",                   // 4.2 · 20. Yüzyıl: Savaş, Atom ve Big Science
+    "B09": "https://youtu.be/8N-M9KBg5do",                   // 4.1 · Darwin, Pasteur, Curie: Bilim ve Modern Toplum
+    "B10": "https://youtu.be/yn3v-7li-io",                   // 4.2 · 20. Yüzyıl: Savaş, Atom ve Big Science
 
     // ---- 5 · Dijital Toplum, Yapay Zekâ ve Gelecek ----
-    "B11": "",                   // 5.1 · Bilgisayar ve İnternet Devrimi
-    "B12": "",                   // 5.2 · Sosyal Medya, Algoritmalar ve Gözetim
-    "B13": "",                   // 5.3 · Yapay Zekâ ve Toplum
-    "B14": "",                   // 5.4 · Geleceğin Bilim ve Teknolojisi
+    "B11": "https://youtu.be/g1N55B4ZL_o",                   // 5.1 · Bilgisayar ve İnternet Devrimi
+    "B12": "https://youtu.be/9--TvHqWzJc",                   // 5.2 · Sosyal Medya, Algoritmalar ve Gözetim
+    "B13": "https://youtu.be/qpjgGaqZzuM",                   // 5.3 · Yapay Zekâ ve Toplum
+    "B14": "https://youtu.be/8u-JpCXJOKw",                   // 5.4 · Geleceğin Bilim ve Teknolojisi
 
     // ---- 6 · AI-CompEU · Avrupa Birliği Katmanı ----
     "M01": "https://youtu.be/lQrK9d5AFV4",                   // 6.1 · AB Nedir? Tarih, Kurumlar ve Değerler
