@@ -2,7 +2,8 @@
 
 Anadolu Üniversitesi Eğitim Fakültesi, Sosyal Bilgiler Öğretmenliği Programı için
 hazırlanmış açık eğitim kaynağı. On dört ders, sekiz Avrupa Birliği modülü (AI-CompEU),
-her ders beş adım: **Oku · İzle · Değerlendirme · Görev · Üret ve Paylaş**.
+her ders dört adım: **Oku · Değerlendirme · Görev · Üret ve Paylaş**.
+Bütün dersleri ve altı bölüm sınavını bitirenler katılım sertifikasını PDF olarak indirir.
 
 **Site:** https://aieducationx.github.io/btt/
 
@@ -12,8 +13,8 @@ her ders beş adım: **Oku · İzle · Değerlendirme · Görev · Üret ve Payl
 |---|---|
 | `index.html` | Sitenin giriş sayfası |
 | `ders.html` | Platformun tamamı — tek dosya, 1,3 MB, bağımlılıksız |
-| `videolar.js` | Ders videolarının bağlandığı yer (yerel dosya ya da YouTube adresi) |
-| `video/` | Yerel video dosyalarının klasörü |
+| `videolar.js` | İsteğe bağlı ders videolarının YouTube adresleri |
+| `pdf/`, `pdfler.js` | Derslerin PDF hâlleri |
 | `.nojekyll` | GitHub Pages'in dosyaları olduğu gibi yayımlaması için |
 | `LICENSE` | CC BY-NC-SA 4.0 |
 

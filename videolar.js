@@ -19,10 +19,8 @@
       Not: YouTube kullanırsanız sayfa artık "hiçbir yere veri gitmez"
       olmaktan çıkar; izleyicinin tarayıcısı YouTube'a bağlanır.
 
-   Boş bırakılan dersler eskisi gibi davranır: video yerine "henüz
-   eklenmedi" kutusu ve elle işaretleme düğmesi görünür.
-
-   Video sonuna kadar izlenince "İzle" adımı kendiliğinden tamamlanır.
+   Boş bırakılan derslerde video kutusu hiç görünmez. Video isteğe bağlıdır;
+   dersin tamamlanmasını ve sertifikayı etkilemez.
    ========================================================================== */
 window.BTT_VIDEO = {
 
