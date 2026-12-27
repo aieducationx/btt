@@ -396,7 +396,7 @@ window.AB_KOPRU = {
     return {
       ok: true, no: no, dersler: dersler, sinavlar: sinavlar,
       tamamlanan: dersler.filter(Boolean).length,
-      muhur: sinavlar.filter(function (s) { return s >= 7; }).length,
+      muhur: sinavlar.filter(function (s) { return s > 0; }).length,
       tarih: yil + '-' + tarih.slice(2, 4) + '-' + tarih.slice(4, 6),
     };
   }
@@ -1435,8 +1435,8 @@ class Component extends DCLogic {
     });
   }
 
-  // Geçme eşiği: soruların %60'ı (8 soruda 5, 10 soruda 6).
-  gecmeSayisi(n) { return Math.max(1, Math.ceil(n * 0.6)); }
+  // Geçme eşiği: soruların %40'ı, aşağı yuvarlanır (8 soruda 3, 10 soruda 4).
+  gecmeSayisi(n) { return Math.max(1, Math.floor(n * 0.4)); }
 
   // Boşluk doldurmada ipucu: ilk harf, harf sayısı ve varsa ikinci harf.
   ipucu(q) {
@@ -1450,10 +1450,11 @@ class Component extends DCLogic {
     const les = this.lesson(this.state.lid); if (!les) return;
     if (this.state.quiz.checked) { this.setState({ quiz: { answers: {}, checked: false } }); return; }
     const qs = les.questions; const ans = this.state.quiz.answers;
-    const unanswered = qs.filter((q, i) => ans[i] === undefined || ans[i] === '').length;
-    if (unanswered > 0) { this.showToast(unanswered + ' soru yanıtlanmadı.'); return; }
-    const correct = qs.filter((q, i) => this.isCorrect(q, ans[i])).length;
     const esik = this.gecmeSayisi(qs.length);
+    const dolu = qs.filter((q, i) => ans[i] !== undefined && ans[i] !== '').length;
+    // Boş bırakılan soru yanlış sayılır; adımı engellemez.
+    if (dolu < esik) { this.showToast('En az ' + esik + ' soruyu yanıtlayın.'); return; }
+    const correct = qs.filter((q, i) => this.isCorrect(q, ans[i])).length;
     this.setState({ quiz: { answers: ans, checked: true } });
     if (correct >= esik) {
       const p = this.prog(this.state.lid);
@@ -1547,8 +1548,8 @@ class Component extends DCLogic {
   submitExam = () => {
     const ex = this.state.exam; if (!ex) return;
     if (ex.checked) { this.goMap(); return; }
-    const un = ex.qs.filter((q, i) => ex.answers[i] === undefined).length;
-    if (un > 0) { this.showToast(un + ' soru yanıtlanmadı.'); return; }
+    const dolu = ex.qs.filter((q, i) => ex.answers[i] !== undefined).length;
+    if (dolu < this.gecmeSayisi(ex.qs.length)) { this.showToast('En az ' + this.gecmeSayisi(ex.qs.length) + ' soruyu yanıtlayın.'); return; }
     const score = ex.qs.filter((q, i) => ex.answers[i] === q.correct).length;
     const esik = this.gecmeSayisi(ex.qs.length);
     const passed = score >= esik;
@@ -1660,13 +1661,13 @@ class Component extends DCLogic {
       { n: 1, t: 'Her ders dört adımdan oluşur: Oku, Değerlendirme Soruları, Görev, Üret ve Paylaş. Dördü tamamlanmadan ders kapanmaz.' },
       { n: 2, t: 'Dersler sırayla açılır; tamamladığınız derse dilediğiniz an geri dönebilirsiniz.' },
       { n: 3, t: 'Her Bilim–Teknoloji–Toplum dersinin sonunda bir AB modülüne köprü vardır; AB modülleri tek başına da çalışılabilir.' },
-      { n: 4, t: 'Bir bölümün dersleri bitince 10 soruluk bölüm sınavı açılır; 7 doğruyla bölüm rozeti kazanılır ve sınav yeni sorularla tekrarlanabilir.' },
+      { n: 4, t: 'Bir bölümün dersleri bitince 10 soruluk bölüm sınavı açılır; 4 doğruyla bölüm rozeti kazanılır ve sınav yeni sorularla tekrarlanabilir.' },
       { n: 5, t: '22 ders ve altı bölüm sınavı tamamlanınca adınıza düzenlenen katılım sertifikasını PDF olarak indirirsiniz.' },
       { n: 6, t: 'Final: sertifika 40 puan, her bölümden seçtiğiniz birer materyal 10’ar puan. Ayrıntılar “Final” sayfasındadır.' },
     ];
     v.stepCards = [
       { name: 'Oku', desc: 'Sayfalı ders metni; tanım, örnek ve dikkat kutuları' },
-      { name: 'Değerlendirme', desc: 'Sekiz soru; tamamı doğru olana dek tekrarlanabilir' },
+      { name: 'Değerlendirme', desc: 'Sekiz soru; 3 doğru yeterli, istediğiniz kadar tekrarlanır' },
       { name: 'Görev', desc: 'Açık uçlu yazı; yapay zekâ geri bildirimi ve örnek cevap' },
       { name: 'Üret ve Paylaş', desc: 'Yapay zekâ destekli materyal yönergesi ve künyesi' },
     ];
@@ -1924,7 +1925,7 @@ class Component extends DCLogic {
       const letters2 = ['a', 'b', 'c', 'd', 'e'];
       v.exam = {
         title: 'Bölüm ' + sec.num + ' sınavı · ' + sec.kicker,
-        sub: '10 soru · 7 doğru ile bölüm rozeti kazanılır. Sorular bölümün derslerinden rastgele seçilir.',
+        sub: '10 soru · 4 doğru ile bölüm rozeti kazanılır. Sorular bölümün derslerinden rastgele seçilir.',
         btn: ex.checked ? 'Yol haritasına dön' : 'Sınavı bitir',
         retryVisible: ex.checked,
         result: ex.checked ? (ex.score + '/' + ex.qs.length + ' — ' + (ex.score >= this.gecmeSayisi(ex.qs.length) ? 'Geçtiniz, bölüm mührü kazanıldı.' : 'Geçmek için ' + this.gecmeSayisi(ex.qs.length) + ' doğru gerekiyor; yeni sorularla tekrar deneyin.')) : '',
@@ -2159,7 +2160,7 @@ window.addEventListener('DOMContentLoaded', function () {
     <div style="margin-top:46px;display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid oklch(0.886 0.005 265)">
       <div style="padding:26px 30px;border-right:1px solid oklch(0.906 0.0046 265)">
         <div class="kick" style="color:oklch(0.495 0.1708 32);margin-bottom:11px">Değerlendirme</div>
-        <div style="font-size:13.8px;line-height:1.68;color:oklch(0.28 0.0067 265)">Ders içi sorular öğrenmeyi pekiştirir; hepsi doğru yanıtlanana dek tekrarlanabilir. Bölüm sınavları düzey belirleyicidir: 10 sorudan 7'si doğru olduğunda bölüm geçilir ve mühür açılır. Görevler örnek cevapla karşılaştırılabilir ya da yapay zekâ geri bildirimiyle değerlendirilebilir. Final için her bölümden bir materyal üretir, altısını sertifikanızla birlikte tek PDF dosyasında teslim edersiniz.</div>
+        <div style="font-size:13.8px;line-height:1.68;color:oklch(0.28 0.0067 265)">Ders içi sorular öğrenmeyi pekiştirir; 8 sorudan 3'ü doğru olduğunda adım tamamlanır. Bölüm sınavlarında 10 sorudan 4'ü doğru olduğunda bölüm geçilir ve mühür açılır. Görevler örnek cevapla karşılaştırılabilir ya da yapay zekâ geri bildirimiyle değerlendirilebilir. Final için her bölümden bir materyal üretir, altısını sertifikanızla birlikte tek PDF dosyasında teslim edersiniz.</div>
       </div>
       <div style="padding:26px 30px">
         <div class="kick" style="color:oklch(0.495 0.1708 32);margin-bottom:11px">Erişilebilirlik ve dürüstlük</div>
@@ -2534,7 +2535,7 @@ window.addEventListener('DOMContentLoaded', function () {
       </div>
       <div class="card" style="padding:28px 32px">
         <div style="font-size:14.8px;line-height:1.68;color:oklch(0.28 0.0067 265);margin-bottom:18px">{{les.taskPrompt}}</div>
-        <textarea value="{{taskValue}}" onInput="{{onTask}}" placeholder="Yanıtınızı buraya yazın (150–250 kelime)…" style="min-height:175px;line-height:1.72;font-family:'Spectral',Georgia,serif;font-size:15.5px"></textarea>
+        <textarea value="{{taskValue}}" onInput="{{onTask}}" placeholder="Yanıtınızı buraya yazın (en az 40 kelime yeterli)…" style="min-height:175px;line-height:1.72;font-family:'Spectral',Georgia,serif;font-size:15.5px"></textarea>
         <div style="display:flex;gap:11px;align-items:center;margin-top:14px;flex-wrap:wrap">
           <button onClick="{{submitTask}}" class="btnp">{{taskBtn}}</button>
           <button onClick="{{toggleExample}}" class="btns">{{exampleBtn}}</button>
