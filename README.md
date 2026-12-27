@@ -12,6 +12,7 @@ Bütün dersleri ve altı bölüm sınavını bitirenler katılım sertifikasın
 | Dosya | Ne |
 |---|---|
 | `index.html` | Sitenin giriş sayfası |
+| `final.html`, `Final_Dosyasi_Sablonu.docx` | Final yönergesi ve doldurulacak dosya şablonu |
 | `ders.html` | Platformun tamamı — tek dosya, 1,3 MB, bağımlılıksız |
 | `videolar.js` | İsteğe bağlı ders videolarının YouTube adresleri |
 | `pdf/`, `pdfler.js` | Derslerin PDF hâlleri |

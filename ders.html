@@ -1513,10 +1513,7 @@ class Component extends DCLogic {
   };
   markProduce = () => {
     const les = this.lesson(this.state.lid); if (!les) return;
-    const n = this.produceChecks(les).length;
-    const done = Object.keys(this.state.prod.checks).filter(k => this.state.prod.checks[k]).length;
-    if (done < n) { this.showToast('Önce tüm kabul ölçütlerini işaretleyin (' + done + '/' + n + ').'); return; }
-    this.setStep('produce', true); this.showToast('Materyal Padlet’e yüklendi olarak işaretlendi.');
+    this.setStep('produce', true); this.showToast('Yönerge incelendi olarak işaretlendi.');
   };
 
   finishLesson = () => {
@@ -1620,7 +1617,7 @@ class Component extends DCLogic {
       kimlik: st.no && st.no !== 'konuk' ? st.no : '',
       kanitKip: this.kanitKipi() && st.view === 'cert',
       kanitKod: st.view === 'cert' ? this.kanitKodu() : '',
-      kanitNereye: this.ayar().teslim || 'dersin Padlet panosundaki "Tamamlama kodları" sütununa yapıştırın.',
+      kanitNereye: this.ayar().teslim || 'final dosyanıza yapıştırın.',
       kodKopyala: this.kodKopyala, karneIndir: this.karneIndir,
       yedekAl: this.yedekAl, yedekYukleAc: this.yedekYukleAc,
       toast: st.toast, term: st.term, closeTerm: this.closeTerm,
@@ -1657,7 +1654,7 @@ class Component extends DCLogic {
       { v: '14', l: 'Bilim, Teknoloji ve Toplum dersi — her biri bir büyük soru' },
       { v: '8', l: 'Avrupa Birliği modülü (AI-CompEU): AI Act, GDPR, DigCompEdu, Yeşil Mutabakat…' },
       { v: '4', l: 'Adım: Oku · Değerlendirme · Görev · Üret ve Paylaş' },
-      { v: '8', l: 'Yapay zekâ destekli materyal kategorisi, Padlet panosunda açık lisansla' },
+      { v: '8', l: 'Yapay zekâ destekli materyal türü; altısını final dosyanız için üretirsiniz' },
     ];
     v.howSteps = [
       { n: 1, t: 'Her ders dört adımdan oluşur: Oku, Değerlendirme Soruları, Görev, Üret ve Paylaş. Dördü tamamlanmadan ders kapanmaz.' },
@@ -1665,12 +1662,13 @@ class Component extends DCLogic {
       { n: 3, t: 'Her Bilim–Teknoloji–Toplum dersinin sonunda bir AB modülüne köprü vardır; AB modülleri tek başına da çalışılabilir.' },
       { n: 4, t: 'Bir bölümün dersleri bitince 10 soruluk bölüm sınavı açılır; 7 doğruyla bölüm rozeti kazanılır ve sınav yeni sorularla tekrarlanabilir.' },
       { n: 5, t: '22 ders ve altı bölüm sınavı tamamlanınca adınıza düzenlenen katılım sertifikasını PDF olarak indirirsiniz.' },
+      { n: 6, t: 'Final: sertifika 40 puan, her bölümden seçtiğiniz birer materyal 10’ar puan. Ayrıntılar “Final” sayfasındadır.' },
     ];
     v.stepCards = [
       { name: 'Oku', desc: 'Sayfalı ders metni; tanım, örnek ve dikkat kutuları' },
       { name: 'Değerlendirme', desc: 'Sekiz soru; tamamı doğru olana dek tekrarlanabilir' },
       { name: 'Görev', desc: 'Açık uçlu yazı; yapay zekâ geri bildirimi ve örnek cevap' },
-      { name: 'Üret ve Paylaş', desc: 'Yapay zekâ destekli materyal ve Padlet kartı' },
+      { name: 'Üret ve Paylaş', desc: 'Yapay zekâ destekli materyal yönergesi ve künyesi' },
     ];
     v.modOverview = SECTIONS.map(s => ({
       num: s.num, kicker: s.kicker, title: s.title, overview: s.overview, count: s.lessons.length,
@@ -1906,8 +1904,8 @@ class Component extends DCLogic {
       }));
       v.padletTemplate = (l.produce.padlet || '').split('·').map(s => '· ' + s.trim()).join('\n');
       v.markProduce = this.markProduce;
-      v.prodBtn = p.produce ? 'Yüklendi ✓' : 'Padlet’e yükledim';
-      v.prodStatus = p.produce ? 'Bu adım tamamlandı' : 'Tüm ölçütleri işaretleyip yükleyin';
+      v.prodBtn = p.produce ? 'İncelendi ✓' : 'Yönergeyi inceledim';
+      v.prodStatus = p.produce ? 'Bu adım tamamlandı' : 'Adımı tamamlamak için yönergeyi okumanız yeterli';
 
       const btgt = l.bridge && LESSONS[l.bridge] ? LESSONS[l.bridge] : null;
       v.bridgeLabel = l.id[0] === 'M' ? 'BTT köprüsü' : 'AB köprüsü';
@@ -2161,7 +2159,7 @@ window.addEventListener('DOMContentLoaded', function () {
     <div style="margin-top:46px;display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid oklch(0.886 0.005 265)">
       <div style="padding:26px 30px;border-right:1px solid oklch(0.906 0.0046 265)">
         <div class="kick" style="color:oklch(0.495 0.1708 32);margin-bottom:11px">Değerlendirme</div>
-        <div style="font-size:13.8px;line-height:1.68;color:oklch(0.28 0.0067 265)">Ders içi sorular öğrenmeyi pekiştirir; hepsi doğru yanıtlanana dek tekrarlanabilir. Bölüm sınavları düzey belirleyicidir: 10 sorudan 7'si doğru olduğunda bölüm geçilir ve mühür açılır. Görevler örnek cevapla karşılaştırılabilir ya da yapay zekâ geri bildirimiyle değerlendirilebilir. Ürettiğiniz materyaller Padlet panosunda toplanır ve akran değerlendirmesinden geçer.</div>
+        <div style="font-size:13.8px;line-height:1.68;color:oklch(0.28 0.0067 265)">Ders içi sorular öğrenmeyi pekiştirir; hepsi doğru yanıtlanana dek tekrarlanabilir. Bölüm sınavları düzey belirleyicidir: 10 sorudan 7'si doğru olduğunda bölüm geçilir ve mühür açılır. Görevler örnek cevapla karşılaştırılabilir ya da yapay zekâ geri bildirimiyle değerlendirilebilir. Final için her bölümden bir materyal üretir, altısını sertifikanızla birlikte tek PDF dosyasında teslim edersiniz.</div>
       </div>
       <div style="padding:26px 30px">
         <div class="kick" style="color:oklch(0.495 0.1708 32);margin-bottom:11px">Erişilebilirlik ve dürüstlük</div>
@@ -2572,10 +2570,11 @@ window.addEventListener('DOMContentLoaded', function () {
           <span class="kick" style="font-size:10px;color:oklch(0.495 0.1708 32)">Kategori</span>
           <span style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600">{{prod.kategori}}</span>
         </div>
+        <div style="margin-bottom:18px;padding:13px 16px;background:oklch(0.985 0.0059 265);border-left:2px solid oklch(0.695 0.1586 32);font-size:13.4px;line-height:1.6;color:oklch(0.3 0.0067 265)">Final dosyanız için <b>her bölümden bir</b> materyal üretirsiniz; altısının türü birbirinden farklı olmalıdır. Bu materyali seçtiyseniz üretip dosyanıza koyun, seçmediyseniz yönergeyi okumanız yeterlidir. <a href="final.html" target="_blank" rel="noopener">Final sayfasını aç</a></div>
         <div style="font-size:14.8px;line-height:1.7;color:oklch(0.28 0.0067 265)">{{prod.yonerge}}</div>
         <div style="margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid oklch(0.916 0.0046 265)">
           <div style="padding:20px 22px;border-right:1px solid oklch(0.95 0.0042 265)">
-            <div class="kick" style="font-size:10px;color:oklch(0.54 0.0076 265);margin-bottom:13px">Kabul ölçütleri</div>
+            <div class="kick" style="font-size:10px;color:oklch(0.54 0.0076 265);margin-bottom:13px">Kabul ölçütleri · materyali üretirken işaretleyin</div>
             <div style="display:flex;flex-direction:column;gap:11px">
               <sc-for list="{{prodChecks}}" as="c" hint-placeholder-count="5">
                 <button onClick="{{c.toggle}}" style="display:flex;gap:11px;align-items:flex-start;text-align:left">
@@ -2586,7 +2585,7 @@ window.addEventListener('DOMContentLoaded', function () {
             </div>
           </div>
           <div style="padding:20px 22px;background:oklch(0.998 0.0034 265)">
-            <div class="kick" style="font-size:10px;color:oklch(0.54 0.0076 265);margin-bottom:13px">Padlet kartı şablonu</div>
+            <div class="kick" style="font-size:10px;color:oklch(0.54 0.0076 265);margin-bottom:13px">Materyal künyesi · final dosyasına yazılır</div>
             <div style="font-size:12.6px;line-height:1.85;color:oklch(0.28 0.0067 265);white-space:pre-line">{{padletTemplate}}</div>
           </div>
         </div>
@@ -2802,7 +2801,7 @@ window.addEventListener('DOMContentLoaded', function () {
             <button onClick="{{sertifikaPdf}}" class="btnp">Sertifikayı indir (PDF)</button>
             <button onClick="{{sertifikaPng}}" class="btns">Görsel olarak indir</button>
           </div>
-          <div style="font-size:12px;color:oklch(0.7 0.0059 265);margin-top:13px;line-height:1.6">Adınız hiçbir yere gönderilmez; sertifika bu cihazda oluşturulur.</div>
+          <div style="font-size:12px;color:oklch(0.7 0.0059 265);margin-top:13px;line-height:1.6">Adınız hiçbir yere gönderilmez; sertifika bu cihazda oluşturulur.<br>Sertifikayı final dosyanıza koymayı unutmayın: <a href="final.html" target="_blank" rel="noopener" style="color:oklch(0.82 0.0972 70)">Final sayfası</a></div>
         </div>
       </sc-if>
     </div>
